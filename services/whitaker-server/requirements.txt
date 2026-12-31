@@ -1,3 +1,10 @@
 flask==2.3.3
 gunicorn==21.2.0
-mcp
+# Pin to the 1.x SDK: whitaker_server.py uses the list_tools/call_tool +
+# stdio_server API that was removed/rewritten in mcp 2.0.0. Keep in sync
+# with the code or the server crashes on startup.
+mcp==1.19.0
+# mcp 1.19.0 imports eval_type_backport from pydantic._internal._typing_extra,
+# which pydantic 2.14 removed. Pin the pair the server last imported cleanly.
+pydantic==2.13.4
+pydantic-core==2.46.4
